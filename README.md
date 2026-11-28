@@ -1,4 +1,3 @@
-
 # Shared GPU Job Broker
 
 A lightweight GPU job broker that accepts GPU workloads, schedules them onto simulated GPU nodes, manages job lifecycles, and tracks infrastructure costs.
@@ -24,17 +23,17 @@ The project uses FastAPI, SQLAlchemy, SQLite, and a simulated GPU provider. It s
 
 ## 2. Technology Stack
 
-| Component | Technology |
-|---|---|
-| Language | Python 3.10+ |
-| API framework | FastAPI |
-| ORM | SQLAlchemy |
-| Database | SQLite |
-| Validation | Pydantic |
-| ASGI server | Uvicorn |
-| Dependency management | uv |
-| Testing | pytest, httpx |
-| Containerization | Docker, Docker Compose |
+| Component             | Technology             |
+| --------------------- | ---------------------- |
+| Language              | Python 3.10+           |
+| API framework         | FastAPI                |
+| ORM                   | SQLAlchemy             |
+| Database              | SQLite                 |
+| Validation            | Pydantic               |
+| ASGI server           | Uvicorn                |
+| Dependency management | uv                     |
+| Testing               | pytest, httpx          |
+| Containerization      | Docker, Docker Compose |
 
 ## 3. Architecture
 
@@ -68,29 +67,29 @@ The application is organized into API, service, persistence, and provider layers
 
 ### Main components
 
-| Component | Responsibility |
-|---|---|
-| `app/main.py` | API endpoints and application lifecycle |
-| `app/models.py` | Database models |
-| `app/schemas.py` | Request and response validation |
-| `app/database.py` | Database connection and sessions |
-| `app/core/clock.py` | Simulated clock |
-| `app/services/scheduler.py` | Job placement and node allocation |
-| `app/services/provider.py` | Fake GPU provider |
-| `app/services/lifecycle.py` | Job completion processing |
-| `app/services/reaper.py` | Idle node termination |
-| `app/services/cost_tracker.py` | GPU usage and cost calculation |
-| `scripts/replay_trace.py` | Workload trace replay |
+| Component                      | Responsibility                          |
+| ------------------------------ | --------------------------------------- |
+| `app/main.py`                  | API endpoints and application lifecycle |
+| `app/models.py`                | Database models                         |
+| `app/schemas.py`               | Request and response validation         |
+| `app/database.py`              | Database connection and sessions        |
+| `app/core/clock.py`            | Simulated clock                         |
+| `app/services/scheduler.py`    | Job placement and node allocation       |
+| `app/services/provider.py`     | Fake GPU provider                       |
+| `app/services/lifecycle.py`    | Job completion processing               |
+| `app/services/reaper.py`       | Idle node termination                   |
+| `app/services/cost_tracker.py` | GPU usage and cost calculation          |
+| `scripts/replay_trace.py`      | Workload trace replay                   |
 
 ## 4. GPU Node Types and Pricing
 
 The simulated provider supports three node types.
 
 | Node type | GPU capacity | Hourly cost |
-|---|---:|---:|
-| gpu-s | 1 GPU | $1.00 |
-| gpu-m | 4 GPUs | $4.50 |
-| gpu-l | 8 GPUs | $8.50 |
+| --------- | -----------: | ----------: |
+| gpu-s     |        1 GPU |       $1.00 |
+| gpu-m     |       4 GPUs |       $4.50 |
+| gpu-l     |       8 GPUs |       $8.50 |
 
 The scheduler selects a node type based on the requested GPU capacity.
 
@@ -356,23 +355,23 @@ The trace replay is used to evaluate scheduling behavior, job outcomes, GPU util
 
 The baseline results from the current implementation:
 
-| Metric | Result |
-|---|---:|
-| Total trace records | 494 |
-| Valid GPU requests | 492 |
-| Invalid GPU requests | 2 |
-| Succeeded jobs | 443 |
-| Failed jobs | 31 |
-| Cancelled jobs | 18 |
-| Remaining queued jobs | 0 |
-| Total provider cost | $4,810.48 |
+| Metric                |    Result |
+| --------------------- | --------: |
+| Total trace records   |       494 |
+| Valid GPU requests    |       492 |
+| Invalid GPU requests  |         2 |
+| Succeeded jobs        |       443 |
+| Failed jobs           |        31 |
+| Cancelled jobs        |        18 |
+| Remaining queued jobs |         0 |
+| Total provider cost   | $4,810.48 |
 
 A comparison using shortest-job-first ordering within each priority level produced:
 
-| Metric | Baseline | SJF |
-|---|---:|---:|
+| Metric              |  Baseline |       SJF |
+| ------------------- | --------: | --------: |
 | Total provider cost | $4,810.48 | $4,777.28 |
-| Platform overhead | $2,536.77 | $2,505.20 |
+| Platform overhead   | $2,536.77 | $2,505.20 |
 
 The SJF comparison reduced total provider cost by approximately $33.20 (0.69%).
 
@@ -431,3 +430,13 @@ However, waiting-time improvements were not uniform across teams. Shortest-job-f
 ├── uv.lock
 └── README.md
 ```
+
+## AI Tool Usage
+
+ChatGPT was used for code generation and troubleshooting minor issues.
+
+## Total Time Spent
+
+- **Date:** November 28, 2026
+- **Development Time:** 5.5 hours
+- **AI Tool Usage:** 2.5 hours
