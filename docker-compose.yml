@@ -1,0 +1,14 @@
+services:
+  gpu-broker:
+    build: .
+    container_name: gpu-broker
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/gpu_broker.db
+    volumes:
+      - gpu_broker_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  gpu_broker_data:
